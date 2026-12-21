@@ -1,0 +1,13 @@
+
+streamlit
+pandas
+numpy
+pillow
+sqlalchemy
+bcrypt
+scikit-learn
+geopy
+plotly
+sentence-transformers
+transformers
+torch

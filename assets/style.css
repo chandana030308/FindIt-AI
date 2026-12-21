@@ -1,0 +1,287 @@
+/* ==========================================================================
+   FindIt AI - assets/style.css
+   Shared dark navy / purple / blue theme for the whole application.
+
+   Palette
+     Background  #0D1117      Panels / sidebar  #151B2B     Border  #232C45
+     Purple      #8B5CF6      Blue  #3B82F6     Green  #22C55E
+     Text        #FFFFFF      Secondary text    #94A3B8
+
+   How to load it from Python (for example once in app.py):
+
+       from pathlib import Path
+       import streamlit as st
+       css = Path(__file__).parent / "assets" / "style.css"
+       st.markdown(f"<style>{css.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+    --fi-bg: #0D1117;
+    --fi-panel: #151B2B;
+    --fi-border: #232C45;
+    --fi-purple: #8B5CF6;
+    --fi-purple-dark: #6D3FE0;
+    --fi-blue: #3B82F6;
+    --fi-green: #22C55E;
+    --fi-amber: #FBBF24;
+    --fi-red: #EF4444;
+    --fi-text: #FFFFFF;
+    --fi-text-soft: #E2E8F0;
+    --fi-muted: #94A3B8;
+    --fi-radius: 18px;
+    --fi-radius-sm: 12px;
+    --fi-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --fi-glow: 0 0 40px rgba(139, 92, 246, 0.14);
+    --fi-gradient: linear-gradient(135deg, #8B5CF6, #6D3FE0);
+    --fi-gradient-wide: linear-gradient(90deg, #8B5CF6, #3B82F6);
+}
+
+/* ---------- 2. Base page ---------- */
+html, body, [class*="css"], .stApp, button, input, textarea, select {
+    font-family: 'Inter', sans-serif !important;
+}
+.stApp { background-color: var(--fi-bg); color: var(--fi-text); }
+.block-container { max-width: 1200px; padding-top: 2.5rem; padding-bottom: 3rem; }
+header[data-testid="stHeader"] { background: transparent; }
+#MainMenu, footer { visibility: hidden; }
+::selection { background: rgba(139, 92, 246, 0.45); color: #FFFFFF; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--fi-bg); }
+::-webkit-scrollbar-thumb { background: var(--fi-border); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #33406A; }
+
+/* ---------- 3. Typography ---------- */
+h1, h2, h3, h4, h5, h6 { color: var(--fi-text); font-weight: 700; letter-spacing: -0.01em; }
+h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.2rem; }
+p, li, label, span { color: var(--fi-text-soft); }
+a { color: #A78BFA; text-decoration: none; }
+a:hover { color: #C4B5FD; text-decoration: underline; }
+hr { border: none; border-top: 1px solid var(--fi-border); margin: 1.5rem 0; }
+.gradient-text {
+    background: linear-gradient(90deg, #A78BFA, #8B5CF6 45%, #3B82F6);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+}
+.text-muted { color: var(--fi-muted); }
+
+/* ---------- 4. Sidebar ---------- */
+section[data-testid="stSidebar"] { background-color: var(--fi-panel); border-right: 1px solid var(--fi-border); }
+section[data-testid="stSidebar"] .stButton > button { width: 100%; justify-content: flex-start; text-align: left; border-radius: var(--fi-radius-sm); }
+
+/* ---------- 5. Buttons ---------- */
+.stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] button {
+    border-radius: var(--fi-radius-sm); font-weight: 600; padding: 0.7rem 1.4rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+/* Primary: purple gradient */
+.stButton > button[kind="primary"], [data-testid="stBaseButton-primary"],
+[data-testid="stBaseButton-primaryFormSubmit"], [data-testid="stFormSubmitButton"] button {
+    background: var(--fi-gradient); color: #FFFFFF; border: none;
+    box-shadow: 0 10px 24px rgba(139, 92, 246, 0.35);
+}
+.stButton > button[kind="primary"]:hover, [data-testid="stBaseButton-primary"]:hover,
+[data-testid="stBaseButton-primaryFormSubmit"]:hover, [data-testid="stFormSubmitButton"] button:hover {
+    color: #FFFFFF; transform: translateY(-2px); box-shadow: 0 14px 30px rgba(139, 92, 246, 0.50);
+}
+/* Secondary: blue outline */
+.stButton > button[kind="secondary"], [data-testid="stBaseButton-secondary"] {
+    background: rgba(59, 130, 246, 0.08); color: #FFFFFF; border: 1px solid rgba(59, 130, 246, 0.55);
+}
+.stButton > button[kind="secondary"]:hover, [data-testid="stBaseButton-secondary"]:hover {
+    background: rgba(59, 130, 246, 0.18); border-color: var(--fi-blue); color: #FFFFFF; transform: translateY(-2px);
+}
+.stButton > button:disabled { opacity: 0.45; transform: none; box-shadow: none; cursor: not-allowed; }
+
+/* ---------- 6. Inputs ---------- */
+.stTextInput label p, .stTextArea label p, .stSelectbox label p, .stMultiSelect label p,
+.stDateInput label p, .stNumberInput label p, .stFileUploader label p, .stRadio label p,
+.stSlider label p { color: var(--fi-text) !important; font-weight: 500; font-size: 0.9rem; }
+
+div[data-baseweb="input"], div[data-baseweb="textarea"], div[data-baseweb="select"] > div {
+    background: var(--fi-bg) !important; border: 1px solid var(--fi-border) !important; border-radius: var(--fi-radius-sm) !important;
+}
+div[data-baseweb="base-input"] { background: transparent !important; }
+div[data-baseweb="input"]:focus-within, div[data-baseweb="textarea"]:focus-within,
+div[data-baseweb="select"]:focus-within > div {
+    border-color: var(--fi-purple) !important; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25) !important;
+}
+input, textarea { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
+input::placeholder, textarea::placeholder { color: #64748B !important; -webkit-text-fill-color: #64748B !important; }
+div[data-baseweb="input"] button { background: transparent !important; color: var(--fi-muted) !important; }
+div[data-baseweb="select"] div, div[data-baseweb="select"] span { color: #FFFFFF; }
+.stCheckbox label p, .stToggle label p { color: var(--fi-muted) !important; }
+
+/* Image / file upload box */
+[data-testid="stFileUploaderDropzone"] { background: var(--fi-bg); border: 1.5px dashed rgba(139, 92, 246, 0.55); border-radius: 14px; }
+[data-testid="stFileUploaderDropzone"] small, [data-testid="stFileUploaderDropzone"] span { color: var(--fi-muted); }
+[data-testid="stFileUploaderDropzone"] button {
+    background: rgba(59, 130, 246, 0.12); color: #FFFFFF; border: 1px solid rgba(59, 130, 246, 0.55); border-radius: 10px;
+}
+[data-testid="stImageCaption"] { color: var(--fi-muted); }
+
+/* ---------- 7. Tabs ---------- */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 4px; padding: 5px; border-radius: 14px; background: var(--fi-bg); border: 1px solid var(--fi-border);
+}
+.stTabs [data-baseweb="tab"] { flex: 1; height: 42px; border-radius: 10px; background: transparent; color: var(--fi-muted); font-weight: 600; }
+.stTabs [aria-selected="true"] { color: #FFFFFF; background: var(--fi-gradient); box-shadow: 0 6px 16px rgba(139, 92, 246, 0.40); }
+.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none; }
+
+/* ---------- 8. Containers and cards ---------- */
+.card, .pg-card {
+    background: var(--fi-panel); border: 1px solid var(--fi-border); border-radius: var(--fi-radius);
+    padding: 22px; box-shadow: var(--fi-shadow);
+}
+.card-glow { box-shadow: var(--fi-shadow), var(--fi-glow); }
+.card-accent { border-top: 3px solid var(--fi-purple); }
+.card-title, .pg-card-title { font-size: 1.05rem; font-weight: 700; color: var(--fi-text); margin-bottom: 14px; }
+
+/* Hero / header panel */
+.hero-panel, .pg-hero {
+    border-radius: 24px; padding: 30px 32px; margin-bottom: 24px; border: 1px solid var(--fi-border);
+    background:
+        radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.28), rgba(139, 92, 246, 0) 55%),
+        radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.20), rgba(59, 130, 246, 0) 50%),
+        var(--fi-panel);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), var(--fi-glow);
+}
+
+/* Form sections: st.container(key="sec_...") */
+[class*="st-key-sec_"] {
+    background: var(--fi-panel); border: 1px solid var(--fi-border); border-radius: var(--fi-radius);
+    padding: 1.4rem 1.5rem 1.1rem 1.5rem; box-shadow: var(--fi-shadow);
+}
+/* Forms */
+[data-testid="stForm"] {
+    background: var(--fi-panel); border: 1px solid var(--fi-border); border-radius: 24px;
+    padding: 2rem; box-shadow: var(--fi-shadow), var(--fi-glow);
+}
+/* Expanders */
+[data-testid="stExpander"] { background: var(--fi-panel); border: 1px solid var(--fi-border); border-radius: var(--fi-radius-sm); }
+
+/* Icon tiles and statistics */
+.icon-tile { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0; }
+.tint-purple { background: rgba(139, 92, 246, 0.18); }
+.tint-blue { background: rgba(59, 130, 246, 0.18); }
+.tint-green { background: rgba(34, 197, 94, 0.18); }
+.stat-value, .pg-stat-value { font-size: 2.1rem; font-weight: 800; color: var(--fi-text); line-height: 1.1; margin-top: 14px; }
+.stat-label, .pg-stat-label { color: var(--fi-muted); font-weight: 500; font-size: 0.92rem; margin-top: 4px; }
+
+/* Badges and chips */
+.badge, .chip {
+    display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+    color: #C4B5FD; background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.30);
+}
+.badge-open { color: #93C5FD; background: rgba(59, 130, 246, 0.14); border-color: rgba(59, 130, 246, 0.35); }
+.badge-matched { color: #C4B5FD; background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.35); }
+.badge-success, .badge-returned { color: #86EFAC; background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.35); }
+.badge-warning { color: #FCD34D; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.35); }
+
+/* Progress bars */
+.bar-track { height: 8px; border-radius: 999px; background: var(--fi-bg); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--fi-gradient-wide); }
+
+/* Empty states */
+.empty-state { text-align: center; padding: 34px 16px; }
+.empty-state h3 { margin: 0 0 6px 0; }
+.empty-state p { color: var(--fi-muted); max-width: 420px; margin: 0 auto; line-height: 1.6; }
+
+/* ---------- 9. Messages ---------- */
+[data-testid="stAlert"] { border-radius: var(--fi-radius-sm); }
+
+/* ---------- 10. Tables and data ---------- */
+[data-testid="stDataFrame"] { border: 1px solid var(--fi-border); border-radius: var(--fi-radius-sm); overflow: hidden; }
+[data-testid="stMetric"] { background: var(--fi-panel); border: 1px solid var(--fi-border); border-radius: var(--fi-radius); padding: 16px 18px; }
+[data-testid="stMetricLabel"] p { color: var(--fi-muted) !important; }
+
+/* ---------- 11. Responsive ---------- */
+@media (max-width: 992px) {
+    .block-container { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+@media (max-width: 768px) {
+    .block-container { padding: 1.2rem 1rem 2.5rem 1rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.35rem; }
+    .hero-panel, .pg-hero { padding: 22px 20px; }
+    .stat-value, .pg-stat-value { font-size: 1.7rem; }
+    [data-testid="stForm"], [class*="st-key-sec_"] { padding: 1.1rem; }
+    .card, .pg-card { padding: 18px; margin-bottom: 12px; }
+}
+
+/* ---------- 12. Ambient background animation ---------- */
+.stApp {
+    isolation: isolate;
+}
+
+.stApp::before,
+.stApp::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.stApp::before {
+    background:
+        radial-gradient(ellipse at 18% 28%, rgba(139, 92, 246, 0.18), transparent 34%),
+        radial-gradient(ellipse at 78% 72%, rgba(59, 130, 246, 0.15), transparent 36%),
+        radial-gradient(ellipse at 82% 18%, rgba(139, 92, 246, 0.09), transparent 28%),
+        radial-gradient(ellipse at 24% 84%, rgba(59, 130, 246, 0.08), transparent 30%);
+    background-size: 130% 130%;
+    filter: blur(26px);
+    opacity: 0.82;
+    animation: fi-orb-drift 34s ease-in-out infinite alternate;
+}
+
+.stApp::after {
+    background-image:
+        radial-gradient(circle, rgba(196, 181, 253, 0.46) 0 1px, transparent 1.7px),
+        radial-gradient(circle, rgba(147, 197, 253, 0.36) 0 1px, transparent 1.8px),
+        radial-gradient(ellipse at 50% 50%, transparent 62%, rgba(139, 92, 246, 0.10) 62.15%, transparent 62.55%),
+        radial-gradient(ellipse at 50% 50%, transparent 72%, rgba(59, 130, 246, 0.09) 72.12%, transparent 72.5%),
+        linear-gradient(168deg, transparent 47%, rgba(139, 92, 246, 0.07) 47.15%, transparent 47.45%),
+        linear-gradient(12deg, transparent 58%, rgba(59, 130, 246, 0.06) 58.15%, transparent 58.45%);
+    background-size: 190px 190px, 260px 260px, 120% 150%, 140% 160%, 100% 100%, 100% 100%;
+    background-position: 0 0, 70px 100px, center, center, center, center;
+    opacity: 0.48;
+    animation: fi-light-drift 48s linear infinite;
+}
+
+@keyframes fi-orb-drift {
+    0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+    50% { transform: translate3d(1.5%, 1%, 0) scale(1.06); }
+    100% { transform: translate3d(-0.5%, 2%, 0) scale(1.02); }
+}
+
+@keyframes fi-light-drift {
+    0% { background-position: 0 0, 70px 100px, 50% 50%, 50% 50%, center, center; }
+    50% { background-position: 95px -70px, -60px 75px, 53% 47%, 47% 54%, center, center; }
+    100% { background-position: 190px -140px, -190px 50px, 50% 50%, 50% 50%, center, center; }
+}
+
+@media (max-width: 768px) {
+    .stApp::before {
+        background-size: 180% 180%;
+        filter: blur(20px);
+        opacity: 0.68;
+    }
+
+    .stApp::after {
+        opacity: 0.34;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stApp::before,
+    .stApp::after {
+        animation: none;
+    }
+}
